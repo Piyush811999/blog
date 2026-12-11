@@ -24,7 +24,7 @@ const date = new Date(added).toLocaleDateString("en-us", {
 		<main>
 			<article>
 				<h1 class="blog-post-title">{title}</h1>
-				{added && <time datetime={new Date(added).toISOString()}>{date}</time>}
+				{added && <time class="til-date" datetime={new Date(added).toISOString()}>{date}</time>}
 				<hr />
 				<div class="blog-post">
 					<slot />
@@ -44,3 +44,9 @@ const date = new Date(added).toLocaleDateString("en-us", {
 		<ColorScript />
 	</body>
 </html>
+
+<style>
+	.til-date {
+		font-style: normal;
+	}
+</style>

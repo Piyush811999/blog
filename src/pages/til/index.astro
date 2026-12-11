@@ -35,8 +35,7 @@ for (const til of tils) {
 		<Header />
 		<main>
 			<content>
-				<h1 class="blog-post-title">Today I Learned</h1>
-				<p class="text-light">Small things I learned, written down as I learn them.</p>
+				<!-- <h1 class="blog-post-title">Today I Learned</h1> -->
 				{tils.length === 0 && <p class="text-light">Nothing here yet.</p>}
 				{
 					groups.map(([month, items]) => (
@@ -81,6 +80,7 @@ for (const til of tils) {
 		margin: 0 0 0.6em 0;
 	}
 	.til-list time {
+		font-style: normal;
 		flex: none;
 		min-width: 4em;
 	}
