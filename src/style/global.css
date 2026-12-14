@@ -273,6 +273,15 @@ article :not(.article-title, .blog-post-subtitle, .blog-post-title) {
     margin-block-start: 1em;
 }
 
+.blog-post > table + hr {
+    margin-block-start: 2rem;
+}
+
+/* Room above a heading when a link jumps to it */
+.blog-post [id] {
+    scroll-margin-top: 16px;
+}
+
 .blog-post-title {
     font-family: var(--font-sans);
     font-weight: 700;
@@ -339,19 +348,36 @@ textarea, input {
 }
 
 table {
+    --line: color-mix(in srgb, var(--gray) 45%, var(--bg-color));
     width: 100%;
     font-size: small;
-    display: block;
-    overflow-x: auto;
+    border-collapse: collapse;
 }
 
+th,
 td {
-    padding: 5px;
-    background-color: var(--table-bg);
+    padding: 8px 12px;
+    border: solid 1px var(--line);
+    text-align: left;
 }
 
 th {
-    border: solid 1px var(--darkgray);
+    background-color: var(--table-bg);
+    vertical-align: bottom;
+}
+
+/* On a phone: tighter cells, and wide tables scroll sideways */
+@media (max-width: 600px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px 5px;
+    }
 }
 
 /* Misc Text & Media Elements */

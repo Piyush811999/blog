@@ -1,0 +1,241 @@
+/* Charts inside a post. Colours come from the blog's own variables in global.css where possible. */
+run-chart {
+	--rc-1: #053b50;
+	--rc-2: #c8865a;
+	--rc-3: #6f9a4f;
+	--rc-4: #b65555;
+	--rc-muted: var(--darkgray);
+	--rc-grid: #e4e4e4;
+	--rc-panel: #f6f6f6;
+	--rc-lake: #c6d3e2;
+	--rc-road: #d5d5d5;
+	--rc-road-big: #b4b4b4;
+	display: block;
+	margin-block: 32px;
+	font-size: 12px;
+	scroll-margin-top: 16px; /* room above the title when a link jumps here */
+}
+
+/* A line above a chart that follows another chart or a table (Markdown puts each chart in its own paragraph) */
+p:has(> run-chart) + p > run-chart,
+table + p > run-chart {
+	padding-top: 32px;
+	border-top: 1px solid var(--rc-muted);
+}
+
+@media (prefers-color-scheme: dark) {
+	run-chart {
+		--rc-1: #1bcabb;
+		--rc-2: #e0a77a;
+		--rc-3: #a3cf86;
+		--rc-4: #e08a8a;
+		--rc-muted: #777;
+		--rc-grid: #3f3f3f;
+		--rc-panel: #303030;
+		--rc-lake: #45536a;
+		--rc-road: #474747;
+		--rc-road-big: #636363;
+	}
+}
+
+article run-chart * {
+	line-height: 1.4;
+	box-sizing: border-box;
+}
+
+/* Title and buttons */
+run-chart .rc-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin-bottom: 12px;
+}
+run-chart .rc-title {
+	color: var(--gray);
+	font-size: 18px;
+	font-weight: bold;
+}
+run-chart .rc-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+run-chart button {
+	border: 0;
+	border-radius: 2px;
+	padding: 4px 8px;
+	background: var(--tag-bg);
+	color: var(--text-color);
+	font-size: 12px;
+	cursor: pointer;
+}
+run-chart button:hover {
+	background: var(--darkgray);
+	color: var(--black);
+}
+run-chart button[aria-pressed="true"] {
+	background: var(--header-icon-bg);
+	color: var(--header-icon-color);
+}
+run-chart button:focus-visible {
+	outline: 2px solid var(--text-color);
+	outline-offset: 2px;
+}
+
+/* Drawing area */
+run-chart .rc-body {
+	position: relative;
+}
+run-chart svg {
+	display: block;
+	max-width: 100%;
+	touch-action: pan-y;
+}
+run-chart svg text {
+	fill: var(--gray);
+	font-family: var(--font-mono);
+	font-size: 12px;
+}
+run-chart .rc-value {
+	fill: var(--text-color);
+}
+run-chart .rc-axis line {
+	stroke: var(--rc-grid);
+}
+run-chart .rc-year {
+	stroke: var(--gray);
+}
+run-chart .rc-hit {
+	fill: transparent;
+}
+run-chart .rc-first {
+	stroke: var(--bg-color);
+	stroke-width: 1.5;
+}
+run-chart .rc-on {
+	stroke: var(--text-color);
+	stroke-width: 2;
+}
+
+/* Series colours: rc-cN fills, rc-sN strokes */
+run-chart .rc-c0 { --c: var(--rc-muted); }
+run-chart .rc-c1, run-chart .rc-s1 { --c: var(--rc-1); }
+run-chart .rc-c2, run-chart .rc-s2 { --c: var(--rc-2); }
+run-chart .rc-c3 { --c: var(--rc-3); }
+run-chart .rc-c4, run-chart .rc-s4 { --c: var(--rc-4); }
+run-chart .rc-rest { --c: var(--rc-grid); }
+run-chart rect:not(.rc-hit), run-chart circle { fill: var(--c); }
+run-chart .rc-stem { stroke: var(--c); stroke-width: 1.4; }
+run-chart .rc-line { fill: none; stroke: var(--c); stroke-width: 2; }
+
+run-chart .rc-marker line {
+	stroke: var(--gray);
+	stroke-dasharray: 4 3;
+}
+run-chart .rc-alert line { stroke: var(--rc-4); stroke-width: 1.5; }
+run-chart .rc-alert text { fill: var(--rc-4); }
+run-chart .rc-marker text, run-chart .rc-value {
+	paint-order: stroke;
+	stroke: var(--bg-color);
+	stroke-width: 3px;
+}
+
+run-chart .rc-legend {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 14px;
+	margin-bottom: 8px;
+	color: var(--gray);
+}
+run-chart .rc-legend > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+run-chart .rc-legend i {
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	background: var(--c);
+}
+run-chart .rc-legend .rc-dash {
+	width: 14px;
+	height: 3px;
+}
+
+run-chart .rc-tip {
+	position: absolute;
+	z-index: 2;
+	max-width: 100%;
+	padding: 6px 9px;
+	border: 1px solid var(--gray);
+	border-radius: 2px;
+	background: var(--bg-color);
+	color: var(--text-color);
+	pointer-events: none;
+}
+run-chart .rc-tip > * { display: block; }
+run-chart .rc-tip[hidden] { display: none; }
+
+/* Maps */
+run-chart .rc-map {
+	background: var(--rc-panel);
+	border-radius: 2px;
+	overflow: hidden;
+}
+run-chart .rc-map path {
+	fill: none;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+run-chart .rc-map .rc-water { fill: var(--rc-lake); fill-rule: evenodd; }
+run-chart .rc-road { stroke: var(--rc-road); stroke-width: 0.8; }
+run-chart .rc-secondary { stroke-width: 1.2; }
+run-chart .rc-primary { stroke: var(--rc-road-big); stroke-width: 1.6; }
+run-chart .rc-highway { stroke: var(--rc-road-big); stroke-width: 2.4; }
+run-chart .rc-route { stroke: var(--c); stroke-width: 2.5; }
+run-chart .rc-wide { stroke-width: 6; }
+run-chart .rc-start { fill: var(--text-color); stroke: var(--rc-panel); stroke-width: 2; }
+run-chart .rc-place, run-chart .rc-scale text {
+	paint-order: stroke;
+	stroke: var(--rc-panel);
+	stroke-width: 3px;
+	pointer-events: none;
+}
+run-chart .rc-map .rc-place { font-size: 11px; }
+run-chart .rc-lake { font-style: italic; }
+run-chart .rc-map .rc-strong { fill: var(--text-color); font-size: 12px; }
+run-chart .rc-scale path { stroke: var(--text-color); stroke-width: 1.5; }
+
+/* Heat: teal for a few runs, orange, then red for the most */
+run-chart .rc-h0 { --c: color-mix(in oklab, var(--rc-1) 65%, var(--rc-panel)); --w: 2px; }
+run-chart .rc-h1 { --c: color-mix(in oklab, var(--rc-1) 80%, var(--rc-panel)); --w: 2.2px; }
+run-chart .rc-h2 { --c: var(--rc-1); --w: 2.4px; }
+run-chart .rc-h3 { --c: color-mix(in oklab, var(--rc-2) 35%, var(--rc-1)); --w: 2.7px; }
+run-chart .rc-h4 { --c: color-mix(in oklab, var(--rc-2) 70%, var(--rc-1)); --w: 3px; }
+run-chart .rc-h5 { --c: var(--rc-2); --w: 3.3px; }
+run-chart .rc-h6 { --c: color-mix(in oklab, var(--rc-4) 50%, var(--rc-2)); --w: 3.6px; }
+run-chart .rc-h7 { --c: var(--rc-4); --w: 4px; }
+run-chart .rc-heat { stroke: var(--c); stroke-width: var(--w); }
+run-chart .rc-years .rc-heat { stroke-width: 1.4; }
+run-chart .rc-legend .rc-ramp { gap: 0; }
+run-chart .rc-ramp i { width: 14px; border-radius: 0; }
+
+run-chart .rc-years {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 10px;
+	margin-top: 10px;
+	color: var(--gray);
+}
+run-chart .rc-years b, run-chart .rc-years span { display: block; }
+run-chart .rc-years b { margin-top: 4px; }
+
+@media (max-width: 600px) {
+	run-chart .rc-years { grid-template-columns: repeat(2, 1fr); }
+}
