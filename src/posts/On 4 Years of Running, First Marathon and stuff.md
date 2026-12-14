@@ -3,14 +3,14 @@ layout: ../layouts/BlogPost.astro
 title: On 4 Years of Running, First Marathon and stuff
 slug: on-4-years-of-running-first-marathon-and-stuff
 description: Reflecting on last 4 years of running
-added: Dec 14 2026
-updated: Dec 14 2026
+added: Dec 14 2026 16:24
+updated: Dec 14 2026 16:24
 tags:
   - running
   - life-log
   - thoughts
 ---
-> "A blank white obsidian page is open in front of me, It makes me realize how dirty my laptop screen is, it's annoying, I have to clean it, brb." - My inner monologue after opening obsidian after a long time.
+> "A blank white page is open in front of me, It makes me realize how dirty my laptop screen is, it's annoying, I have to clean it, brb." - My inner monologue after opening obsidian after a long time.
 ---
 
 ### Table of Contents
@@ -23,10 +23,11 @@ tags:
 - [Epilogue](#epilogue)
 - [More charts!](#more-charts)
   - [Maps](#maps)
-- [Data and credits](#data-and-credits)
+- [Data](#data)
+- [Credits](#credits)
 
 # What is this?
-I am not sure where this blog (or just a note on my computer, if I decide not to publish it) will take me. I recently ran my first marathon on September 27, 2026. I have been running for about 4 years, and more consistently over the last 2 years. Most of these runs were tracked on my Apple Watch. I have [the data](#more-charts), and I always wanted to look back on it, even after year 1, to retrospect and maybe gain some insight. Now that I can generate any chart I can think of from my data in a couple of minutes using LLMs, this seems like a good time to look back and think. At best, I would find a story in it like Haruki Murakami; at worst, it's just me reiterating the data while adding no other insights. Either is fine.
+I am not sure where this blog (or just a note on my computer, if I decide not to publish it) will take me. I recently ran my first marathon on September 27, 2026. I have been running for about 4 years, and more consistently over the last 2 years. Most of these runs were tracked on my Apple Watch. I have [the data](#more-charts), and I always wanted to look back on it, even after year 1, to retrospect and maybe gain some insight. Now that I can generate any chart I can think of from my data in a couple of minutes using LLMs, this seems like a good time to look back and think. At best, I would find a story in it like [Haruki Murakami](https://www.goodreads.com/book/show/2195464.What_I_Talk_About_When_I_Talk_About_Running); at worst, it's just me reiterating the data while adding no other insights. Either is fine.
 
 
 # Over the years
@@ -174,10 +175,17 @@ Honestly I feel like marathon distance is a bit too much for me at this point, u
 
 ---
 
-# Data and credits
-- Data collected from an Apple Watch Series 8.
+# Data
+Data collected from an Apple Watch Series 8.
 - The data covers 221 runs, from my first run on 12 January 2023 to the marathon on 27 September 2026.
-- A few runs and workouts were probably never tracked, but most of them were.
 - 132 of the 221 runs were on a treadmill, where the watch estimates distance from arm movement instead of GPS, so those distances are rougher.
+- A few runs and workouts were probably never tracked, but most of them were.
+
+# Credits
+- [Nike Run Club App](https://www.nike.com/nrc-app) for guided runs and training plans.
+- Somewhat inspired by [What I Talk About When I Talk About Running - Haruki Murakami](https://www.goodreads.com/book/show/2195464.What_I_Talk_About_When_I_Talk_About_Running)
+- Running Heatmap inspired from [this video](https://youtu.be/PA8d4u5T4BM?si=83GTMI449kCsgb4B)
 - Charts and maps made with Claude (Claude Opus 5.5).
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+
