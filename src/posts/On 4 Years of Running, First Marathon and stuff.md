@@ -13,7 +13,7 @@ tags:
 > "A blank white page is open in front of me, It makes me realize how dirty my laptop screen is, it's annoying, I have to clean it, brb." - My inner monologue after opening obsidian after a long time.
 ---
 
-### Table of Contents
+### Index
 - [What is this?](#what-is-this)
 - [Over the years](#over-the-years)
   - [2023: First 5k](#2023-first-5k)
@@ -92,7 +92,7 @@ I also started participating in running events, although I don't like the idea o
 
 Running events I participated in:
 * [27th April 2025 | TCS World 10K Bengaluru 2025 | 4.2kms](https://sportstimingsolutions.in/results?q=eyJlX25hbWUiOiJUQ1MgV29ybGQgMTBLIEJlbmdhbHVydSAyMDI1IiwiZV9pZCI6ODU5NTEsImJpYk5vIjoiNjg1NjAifQ%3D%3D)
-* [21st September 2025 | Wipro Bengaluru Marathon 2025 | 21.4kms (**First HM**)](https://mysamay.in/race/results/22de74cf-e15d-4b56-8556-871a041ad251/28154/fd9dc1de-f889-449d-b742-40825363de55) \[[route](#wipro-map)\]
+* [21st September 2025 | Wipro Bengaluru Marathon 2025 | 21.4kms](https://mysamay.in/race/results/22de74cf-e15d-4b56-8556-871a041ad251/28154/fd9dc1de-f889-449d-b742-40825363de55) | **First HM** |  [route](#wipro-map)
 * 28th September 2025 | Run for Happyness 2025 | 8.55kms
 
 <run-chart type="monthly" year="2025"></run-chart>
@@ -128,12 +128,12 @@ And it was somewhat fixed I started running again on August 23rd, when I partici
 I am not sure if I enjoyed it (I did partially), the fact that the event itself was poorly organized (no water at water stations for last 10kms of the race) and overbooked to shit (I didn't even stop for refreshments because the stadium was crowded like a Kumbh Mela when I finished) had something to do with it along with my injury. But I am glad I did it. 
 
 Running events I participated in:
-- [1st February 2026 | Tuffman Bengaluru Half Marathon (2nd Edition) | 21.1K](https://ifinish.in/myresultdetail/7VPuWK0WqXxTDMcKR8w30J8l9869NqehuO3UXWFoU8hKjbp4WrvZdBHkP1d0LLBJQiKsVmpTNH4qr5w0mUGpbg) \[[route](#tuffman-map)\]
+- [1st February 2026 | Tuffman Bengaluru Half Marathon (2nd Edition) | 21.1K](https://ifinish.in/myresultdetail/7VPuWK0WqXxTDMcKR8w30J8l9869NqehuO3UXWFoU8hKjbp4WrvZdBHkP1d0LLBJQiKsVmpTNH4qr5w0mUGpbg) | [route](#tuffman-map)
 - [26th April 2026 | TCS World 10K Bengaluru 2026 | 10K](https://sportstimingsolutions.in/results?q=eyJlX25hbWUiOiJUQ1MgV29ybGQgMTBLIEJlbmdhbHVydSAyMDI2IiwiZV9pZCI6OTE1NDIsImJpYk5vIjoiMTgyMDkifQ%3D%3D)
-- [21st June 2026 | BMF Ultra 2026 | 12.5K](https://myraceindia.com/individuals/BMF%20Ultra%202026/2026/Piyush%20Makwana%20Makwana%20-%2012426) (First Trail Run)
-- [26th July 2026 | Bangalore Ultra 2026 | 25K](https://mysamay.in/race/results/213855ab-1223-4f0e-8af7-9610b87e1980/25787/4946d13a-9a67-43c6-9279-52f6682e878c) (First 25K) \[[route](#ultra-map)\]
+- [21st June 2026 | BMF Ultra 2026 | 12.5K](https://myraceindia.com/individuals/BMF%20Ultra%202026/2026/Piyush%20Makwana%20Makwana%20-%2012426) | **First Trail Run** | This completely kicked my ass, this 12.5k felt more difficult than any HM I had done.
+- [26th July 2026 | Bangalore Ultra 2026 | 25K](https://mysamay.in/race/results/213855ab-1223-4f0e-8af7-9610b87e1980/25787/4946d13a-9a67-43c6-9279-52f6682e878c) | **First 25K** | [route](#ultra-map)
 - [23rd August 2026 | Green BLR 2.0 | 10k](https://results.novarace.in/individual-results/green-blr-20/?bib=11125)
-- [27th September 2026 | Wipro Bengaluru Marathon 2026 | 42.195K](https://mysamay.in/race/results/02f1f7a7-6cf0-4f1a-9f73-4ea3edfb6503/43901/a4e55c96-ed1c-4e4d-95e6-82d779a526b6) (First FM) \[[route](#wipro-map)\]
+- [27th September 2026 | Wipro Bengaluru Marathon 2026 | 42.195K](https://mysamay.in/race/results/02f1f7a7-6cf0-4f1a-9f73-4ea3edfb6503/43901/a4e55c96-ed1c-4e4d-95e6-82d779a526b6) | **First FM** | [route](#wipro-map)
 
 <run-chart type="monthly" year="2026"></run-chart>
 

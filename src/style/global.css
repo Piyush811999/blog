@@ -34,7 +34,7 @@
     --header-icon-color: var(--white);
     --header-title-color: #053B50;
 
-    --link-bg: var(--linkhighlight);
+    --link-bg: #e4e4e4; /* links within the blog */
     --link-ext-bg: var(--linkhighlight);
     
     --tag-bg: var(--lightgray);
@@ -62,7 +62,7 @@
         --header-icon-color: #363636;
         --header-title-color: #1bcabb;
 
-        --link-bg: #2f5351;
+        --link-bg: #474747;
         --link-ext-bg: #365f5d;
         
         --tag-bg: #3f3f3f;
@@ -83,7 +83,7 @@ body.dark-mode {
     --header-icon-bg: #1bcabb;
     --header-icon-color: #363636;
     --header-title-color: #1bcabb;
-    --link-bg: #2f5351;
+    --link-bg: #474747;
     --link-ext-bg: #365f5d;
     --tag-bg: #3f3f3f;
     --tag-color: var(--gray);
@@ -148,6 +148,15 @@ a[href*='//'] {
 }
 
 a[href*='//']:hover {
+    background-color: var(--linkhover);
+}
+
+/* Post titles in post lists keep the teal highlight */
+a.title {
+    background-color: var(--link-ext-bg);
+}
+
+a.title:hover {
     background-color: var(--linkhover);
 }
 
