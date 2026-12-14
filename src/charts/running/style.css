@@ -4,6 +4,7 @@ run-chart {
 	--rc-2: #c8865a;
 	--rc-3: #6f9a4f;
 	--rc-4: #b65555;
+	--rc-tread: #4fa79c; /* mint, for treadmill runs */
 	--rc-muted: var(--darkgray);
 	--rc-grid: #e4e4e4;
 	--rc-panel: #f6f6f6;
@@ -29,6 +30,7 @@ table + p > run-chart {
 		--rc-2: #e0a77a;
 		--rc-3: #a3cf86;
 		--rc-4: #e08a8a;
+		--rc-tread: #a6ece2;
 		--rc-muted: #777;
 		--rc-grid: #3f3f3f;
 		--rc-panel: #303030;
@@ -121,6 +123,8 @@ run-chart .rc-on {
 
 /* Series colours: rc-cN fills, rc-sN strokes */
 run-chart .rc-c0 { --c: var(--rc-muted); }
+/* Treadmill runs */
+run-chart .rc-tread { --c: var(--rc-tread); }
 run-chart .rc-c1, run-chart .rc-s1 { --c: var(--rc-1); }
 run-chart .rc-c2, run-chart .rc-s2 { --c: var(--rc-2); }
 run-chart .rc-c3 { --c: var(--rc-3); }

@@ -95,7 +95,7 @@ const monthly = {
 			const out = m.of(r.out);
 			const total = out + m.of(r.tread);
 			bar(f.svg, "rc-c1", bx, w, y(out), f.y0);
-			bar(f.svg, "rc-c0", bx, w, y(total), y(out));
+			bar(f.svg, "rc-tread", bx, w, y(total), y(out));
 			if (total) label(f.svg, bx + w / 2, y(total) - 5, m.fmt(total));
 			svgEl("text", { class: "rc-tick", x: bx + w / 2, y: f.y0 + 18, "text-anchor": "middle" }, f.svg, step < 34 ? r.name[0] : r.name);
 			const hit = svgEl("rect", { class: "rc-hit", x: f.x0 + i * step, y: 0, width: step, height: f.y0 }, f.svg);
@@ -107,7 +107,7 @@ const monthly = {
 				return [`${r.name} ${year}`, `${plural(n, "run")}: ${r.out.length} outdoor, ${r.tread.length} treadmill`, `${km.toFixed(1)} km in ${duration(min)}`, `Longest ${Math.max(...r.all.map((q) => q.km)).toFixed(1)} km, avg ${pace(min, km)}`];
 			});
 		});
-		legend(body, [["Outdoor", "rc-c1"], ["Treadmill", "rc-c0"]]);
+		legend(body, [["Outdoor", "rc-c1"], ["Treadmill", "rc-tread"]]);
 	},
 };
 
