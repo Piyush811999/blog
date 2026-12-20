@@ -19,7 +19,8 @@ run-chart {
 
 /* A line above a chart that follows another chart or a table (Markdown puts each chart in its own paragraph) */
 p:has(> run-chart) + p > run-chart,
-table + p > run-chart {
+table + p > run-chart,
+.table-wrap + p > run-chart {
 	padding-top: 32px;
 	border-top: 1px solid var(--rc-muted);
 }

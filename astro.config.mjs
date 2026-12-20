@@ -3,6 +3,20 @@ import sitemap from "@astrojs/sitemap";
 
 import mdx from "@astrojs/mdx";
 
+// Wraps each table in a post in <div class="table-wrap">, so wide tables can scroll inside it (see global.css)
+const wrapTables = () => (tree) => {
+  const walk = (node) => {
+    if (!node.children) return;
+    node.children = node.children.map((child) => {
+      walk(child);
+      return child.type === "element" && child.tagName === "table"
+        ? { type: "element", tagName: "div", properties: { className: ["table-wrap"] }, children: [child] }
+        : child;
+    });
+  };
+  walk(tree);
+};
+
 // The running charts get a fixed file name so the RSS feed can load them (see src/pages/rss.xml.js)
 const fixedRunChartsName = {
   name: "fixed-run-charts-name",
@@ -28,6 +42,7 @@ export default defineConfig({
     '/posts': '/'
   },
   markdown: {
+    rehypePlugins: [wrapTables],
     shikiConfig: {
       theme: "material-theme-darker",
       langs: []

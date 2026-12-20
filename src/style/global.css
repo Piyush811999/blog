@@ -95,10 +95,15 @@ body.dark-mode {
 }
 
 /* Base Elements */
+/* Side padding around the page; wide blocks in a post break out by this much on phones */
+:root {
+    --content-pad: 20px;
+}
+
 html,
 body {
     margin: auto;
-    padding: 20px;
+    padding: var(--content-pad);
     max-width: 70ch;
     background-color: var(--bg-color);
     color: var(--text-color);
@@ -282,7 +287,7 @@ article :not(.article-title, .blog-post-subtitle, .blog-post-title) {
     margin-block-start: 1em;
 }
 
-.blog-post > table + hr {
+.blog-post > .table-wrap + hr {
     margin-block-start: 2rem;
 }
 
@@ -375,12 +380,15 @@ th {
     vertical-align: bottom;
 }
 
-/* On a phone: tighter cells, and wide tables scroll sideways */
+/* On a phone: tighter cells, and wide tables scroll sideways (tables in posts scroll inside their .table-wrap) */
 @media (max-width: 600px) {
     table {
+        font-size: 12px;
+    }
+
+    :not(.table-wrap) > table {
         display: block;
         overflow-x: auto;
-        font-size: 12px;
     }
 
     th,
@@ -403,6 +411,133 @@ code {
 
 pre {
     padding: 1rem;
+}
+
+/*
+   Wide blocks in a post break out of the text column, using negative margins (no 100vw, so no sideways scroll).
+   Phones: edge to edge with square corners. From 640px: they overhang the text by 1.5rem on each side.
+*/
+.blog-post {
+    --breakout: var(--content-pad);
+    --breakout-radius: 0;
+    --graph-pad: 10px; /* margin that keeps a graph's axis numbers off the screen edge */
+}
+
+@media (min-width: 640px) {
+    .blog-post {
+        --breakout: 1.5rem;
+        --breakout-radius: 8px;
+        --graph-pad: 0px;
+    }
+}
+
+.blog-post > p > img,
+.blog-post > p > a > img,
+.blog-post > p > picture,
+.blog-post > p > a > picture,
+.blog-post > picture,
+.blog-post > pre,
+.blog-post > .table-wrap,
+.blog-post > .gallery,
+.blog-post > p > iframe,
+.blog-post > iframe,
+.blog-post > p > video,
+.blog-post > video,
+.blog-post > p:has(> run-chart:only-child),
+.blog-post > p:has(> canvas:only-child) {
+    box-sizing: border-box;
+    width: calc(100% + 2 * var(--breakout));
+    max-width: calc(100% + 2 * var(--breakout));
+    margin-inline: calc(-1 * var(--breakout));
+    border-radius: var(--breakout-radius);
+}
+
+/* Images, code and embeds become blocks; galleries and table boxes keep their own layout */
+.blog-post > p > img,
+.blog-post > p > a > img,
+.blog-post > p > picture,
+.blog-post > p > a > picture,
+.blog-post > picture,
+.blog-post > pre,
+.blog-post > p > iframe,
+.blog-post > iframe,
+.blog-post > p > video,
+.blog-post > video {
+    display: block;
+}
+
+.blog-post picture img {
+    width: 100%;
+    border-radius: inherit;
+}
+
+.blog-post img,
+.blog-post video {
+    height: auto;
+}
+
+/* Graphs: the plot runs edge to edge with a small margin for its numbers; titles and legends line up with the text */
+.blog-post > p:has(> run-chart:only-child),
+.blog-post > p:has(> canvas:only-child) {
+    padding-inline: var(--graph-pad);
+}
+
+.blog-post run-chart :is(.rc-head, .rc-legend) {
+    padding-inline: calc(var(--breakout) - var(--graph-pad));
+}
+
+/* Maps go fully edge to edge; their titles, legends and year captions keep the text margin */
+.blog-post > p:has(> run-chart[type="map"]:only-child) {
+    padding-inline: 0;
+}
+
+.blog-post run-chart[type="map"] :is(.rc-head, .rc-legend) {
+    padding-inline: var(--breakout);
+}
+
+@media (max-width: 639px) {
+    .blog-post run-chart[type="map"] .rc-years > :nth-child(odd) > :is(b, span) {
+        padding-left: var(--breakout);
+    }
+
+    .blog-post run-chart[type="map"] .rc-years > :nth-child(even) > :is(b, span) {
+        padding-right: var(--breakout);
+    }
+}
+
+/* Embeds keep their shape */
+.blog-post iframe {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+/* Code: the background breaks out; the code itself lines up with the text, and long lines scroll inside */
+.blog-post > pre {
+    padding-inline: var(--breakout);
+    overflow-x: auto;
+}
+
+/* Tables: each sits in a .table-wrap (added at build time in astro.config.mjs), which breaks out and scrolls */
+.blog-post > .table-wrap {
+    overflow-x: auto;
+    padding: 1px; /* room for the table's outer border, which the scroll box would otherwise cut off */
+    border-radius: 0; /* square corners: rounding would clip the table's border */
+}
+
+.blog-post > .table-wrap > table {
+    width: 100%;
+}
+
+/* On phones the outer cells keep the text in line with the body text */
+@media (max-width: 639px) {
+    .blog-post > .table-wrap :is(th, td):first-child {
+        padding-left: var(--breakout);
+    }
+
+    .blog-post > .table-wrap :is(th, td):last-child {
+        padding-right: var(--breakout);
+    }
 }
 
 pre > code {
@@ -431,8 +566,8 @@ ul li time {
     color: var(--gray);
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 600px) {
+/* Mobile Responsiveness: phones are below 640px, matching the breakout rule above */
+@media (max-width: 639px) {
     body {
         padding: 0;
     }
