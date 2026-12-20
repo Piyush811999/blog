@@ -14,16 +14,20 @@
 */
 import charts from "./charts.js";
 import css from "./style.css?inline";
+import standaloneCss from "./standalone.css?inline";
 import { htmlEl } from "./helpers.js";
 
 const style = document.createElement("style");
 style.textContent = css;
+// Outside the blog (in a feed reader) the blog's colour variables are missing, so add defaults
+if (!getComputedStyle(document.documentElement).getPropertyValue("--bg-color")) style.textContent += standaloneCss;
 document.head.append(style);
 
 class RunChart extends HTMLElement {
 	async connectedCallback() {
 		if (this.ready) return;
 		this.ready = true;
+		this.replaceChildren(); // drop the "view on the blog" link the RSS feed puts inside
 		const type = this.getAttribute("type");
 		const chart = type === "map" ? (await import("./maps.js")).default[this.getAttribute("place")] : charts[type];
 		if (!chart) return console.warn("run-chart: unknown chart", this.outerHTML);

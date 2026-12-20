@@ -1,0 +1,24 @@
+/* Used only when a chart is shown outside the blog, like in a feed reader: the blog's variables from global.css */
+run-chart {
+	--text-color: #252525;
+	--gray: #6b6b6b;
+	--darkgray: #bfbfbf;
+	--black: #252525;
+	--bg-color: #fff;
+	--tag-bg: #eeeeee;
+	--header-icon-bg: #053b50;
+	--header-icon-color: #fff;
+	--font-mono: "iA Writer Mono", ui-monospace, Menlo, monospace;
+	font-family: var(--font-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+	run-chart {
+		--text-color: #fff;
+		--gray: #a4a4a4;
+		--bg-color: #252525;
+		--tag-bg: #3f3f3f;
+		--header-icon-bg: #1bcabb;
+		--header-icon-color: #363636;
+	}
+}
