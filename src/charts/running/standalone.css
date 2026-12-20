@@ -22,3 +22,10 @@ run-chart {
 		--header-icon-color: #363636;
 	}
 }
+
+/* In a feed reader the width is unknown: the buttons sit on their own line under the title, on the left */
+run-chart .rc-head {
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-start;
+}
