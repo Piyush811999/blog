@@ -241,7 +241,7 @@ Japanese people were among the kindest, most humble, respectful, hardworking, an
 	.gallery-caption {
 		margin-top: 0px;
 		font-size: 10px;
-		color: #333;
+		color: var(--gray);
 	}
 	/* Media query for phone screens */
 	@media (max-width: 600px) {

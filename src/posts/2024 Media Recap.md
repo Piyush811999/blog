@@ -221,7 +221,7 @@ Source: Apple Music Replay'24
 	.gallery-caption {
 		margin-top: 0px;
 		font-size: 10px;
-		color: #333;
+		color: var(--gray);
 	}
 	/* Media query for phone screens */
 	@media (max-width: 600px) {

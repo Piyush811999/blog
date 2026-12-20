@@ -215,7 +215,7 @@ It's a tie between Project Hair Marry and The Brothers Karamazov.
 	.gallery-caption {
 		margin-top: 0px;
 		font-size: 10px;
-		color: #333;
+		color: var(--gray);
 	}
 	/* Media query for phone screens */
 	@media (max-width: 600px) {
