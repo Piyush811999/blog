@@ -36,6 +36,7 @@
 
     --link-bg: #e4e4e4; /* links within the blog */
     --link-ext-bg: var(--linkhighlight);
+    --quote-rule: #1aa69a;
     
     --tag-bg: var(--lightgray);
     --tag-color: var(--black);
@@ -64,6 +65,7 @@
 
         --link-bg: #474747;
         --link-ext-bg: #365f5d;
+        --quote-rule: #1bcabb;
         
         --tag-bg: #3f3f3f;
         --tag-color: var(--gray);
@@ -85,6 +87,7 @@ body.dark-mode {
     --header-title-color: #1bcabb;
     --link-bg: #474747;
     --link-ext-bg: #365f5d;
+    --quote-rule: #1bcabb;
     --tag-bg: #3f3f3f;
     --tag-color: var(--gray);
 }
@@ -544,12 +547,34 @@ pre > code {
     all: unset;
 }
 
+/* Quotes: a soft grey panel with a teal rule on the left */
 blockquote {
-    border: 1px solid var(--gray);
+    background-color: var(--box-bg);
+    border-left: 2px solid var(--quote-rule);
+    border-radius: 0;
     color: var(--text-color);
-    padding: 2px 0 2px 20px;
+    padding: 12px 16px;
     margin: 0;
-    font-style: italic;
+}
+
+blockquote > :first-child {
+    margin-top: 0;
+}
+
+blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+/* The author or source under a quote: > <cite>Name</cite> on its own line */
+blockquote cite {
+    display: block;
+    font-style: normal;
+    font-size: 0.85em;
+    color: var(--gray);
+}
+
+blockquote cite::before {
+    content: "— ";
 }
 
 time {

@@ -10,7 +10,9 @@ tags:
   - life-log
   - thoughts
 ---
-> "A blank white page is open in front of me, It makes me realize how dirty my laptop screen is, it's annoying, I have to clean it, brb." - My inner monologue after opening obsidian after a long time.
+> "A blank white page is open in front of me, It makes me realize how dirty my laptop screen is, it's annoying, I have to clean it, brb."
+>
+> <cite>My inner monologue after opening obsidian after a long time.</cite>
 ---
 
 ### Index
